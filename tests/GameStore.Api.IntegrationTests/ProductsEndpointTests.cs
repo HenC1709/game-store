@@ -10,7 +10,9 @@ namespace GameStore.Api.IntegrationTests;
 public class ProductsEndpointTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
-    private readonly HttpClient _client = factory.CreateClient();
+    private readonly HttpClient _client = factory
+    .WithWebHostBuilder(builder => builder.UseSetting("ConnectionStrings:DefaultConnection", "Server=localhost;Database=GameStore.Tests;Trusted_Connection=True;TrustServerCertificate=True"))
+    .CreateClient();
 
     [Fact]
     public async Task GetAll_WithoutFilters_ReturnsAllProducts()
