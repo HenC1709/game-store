@@ -5,10 +5,10 @@
     justify-content: space-between;
     gap:0.75rem;
     padding: 0.75rem 1rem;
-    background: #1a1a2e;
+    background:#9b7fd4;
 }
 .navbar__logo{
-    color:#fff;
+    color:#080808;
     font-size:1.25rem;
     font-weight: bold;
     text-decoration: none;
@@ -22,7 +22,7 @@
     list-style: none;
 }
 .navbar__link {
-    color: #ccc;
+    color: #080808;
     text-decoration: none;
 }
 .navbar__link:hover,
