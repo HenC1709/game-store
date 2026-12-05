@@ -1,3 +1,4 @@
+using GameStore.Application.Features.Auth;
 using GameStore.Application.Features.Catalog;
 using GameStore.Infrastructure.Identity;
 using GameStore.Infrastructure.Persistence;
@@ -24,6 +25,9 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<AppDbContext>();
 
         services.AddSingleton<IProductRepository, InMemoryProductRepository>();
+        services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
+        services.AddSingleton<IJwtTokenService, JwtTokenService>();
+        services.AddScoped<IAuthService, AuthService>();
         return services;
     }
 }
