@@ -1,4 +1,8 @@
-// ErrorMessage.tsx
+import './ErrorMessage.css'
 export default function ErrorMessage({ message }: { message: string }) {
-    return <p role="alert">No se pudo cargar: {message}</p>
+    return (
+        <div className="Error-Message" role="alert">
+            <p className="Error-Message__text">{message}</p>
+        </div>
+    )
 }
