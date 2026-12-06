@@ -30,9 +30,21 @@ public class AuthService(
 
         // 3. Darle el rol de comprador
         if (!await roleManager.RoleExistsAsync(Roles.Customer))
-            await roleManager.CreateAsync(new IdentityRole<Guid>(Roles.Customer));
+        {
+            var roleResult = await roleManager.CreateAsync(
+                new IdentityRole<Guid>(Roles.Customer));
 
-        await userManager.AddToRoleAsync(user, Roles.Customer);
+            if (!roleResult.Succeeded)
+                throw new RegistrationFailedException(
+                    roleResult.Errors.Select(e => e.Description));
+        }
+
+        var assignmentResult = await userManager.AddToRoleAsync(
+            user, Roles.Customer);
+
+        if (!assignmentResult.Succeeded)
+            throw new RegistrationFailedException(
+                assignmentResult.Errors.Select(e => e.Description));
 
         // 4. Respuesta con el token
         var token = jwtTokenService.GenerateToken(user.Id, request.Email, Roles.Customer);
