@@ -10,8 +10,15 @@ namespace GameStore.Api.IntegrationTests;
 public class ProductsEndpointTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
-    private readonly HttpClient _client = factory
-    .WithWebHostBuilder(builder => builder.UseSetting("ConnectionStrings:DefaultConnection", "Server=localhost;Database=GameStore.Tests;Trusted_Connection=True;TrustServerCertificate=True"))
+private readonly HttpClient _client = factory
+    .WithWebHostBuilder(builder =>
+    {
+        builder.UseSetting(
+            "ConnectionStrings:DefaultConnection",
+            "Server=localhost;Database=GameStore.Tests;Trusted_Connection=True;TrustServerCertificate=True");
+
+        builder.UseSetting("Jwt:SecretKey", "GameStore-IntegrationTests-Only-123456789");
+    })
     .CreateClient();
 
     [Fact]
