@@ -28,7 +28,7 @@ export default function FavoritesPage(){
                         <ProductCard product={game}/>
                         <button
                             className="favorites-page_remove"
-                            onClick={() => removeFavotites(game.id)}
+                            onClick={() => removeFavorites(game.id)}
                         >
                             Quitar
                         </button>
