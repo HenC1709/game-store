@@ -1,0 +1,24 @@
+.favorite-page{
+    padding:1.5 rem 1 rem;
+}
+.favorites-page__title{
+    margin: 0 0 1,5rem;
+    text-align: center;
+}
+.favorites-page__item{
+    display:flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap:0.5rem;
+}
+.favorites-page__remove{
+    padding: 0.5rem 1rem;
+    border: 1px solid #9b7fd4;
+    border-radius: 8px;
+    background: #fff;
+    color:#7e57c2;
+    cursor: pointer;
+}
+.favorites-page__remove:hover{
+    background: #f3eefb;
+}
