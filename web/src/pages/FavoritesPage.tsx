@@ -6,13 +6,13 @@ import '../components/ProductGrid.css'
 import './FavoritesPage.css'
 const sampleFavorites: Product[] =[
     {id:1,name: 'Elden Ring', platform:'PS5',price:59.99,imageUrl:'https://placehold.co/300x400?text=Elden+Ring',inStock:true},
-    {id:4,name: 'Hades',platform:'PC',price:24.99,imageUrl:'http://placehold.co/300x400?text=Hades', inStock: true},
-    {id:4,name: 'Stardew Vally',platform:'PC',price:14.99,imageUrl:'http://placehold.co/300x400?text=Stardew', inStock: true},
+    {id:4,name: 'Hades',platform:'PC',price:24.99,imageUrl:'https://placehold.co/300x400?text=Hades', inStock: true},
+    {id:5,name: 'Stardew Valley',platform:'PC',price:14.99,imageUrl:'https://placehold.co/300x400?text=Stardew', inStock: true},
 ]
 export default function FavoritesPage(){
-    const[favorites,setFavorites]=useState<product[]>(sampleFavorites)
+    const[favorites,setFavorites]=useState<Product[]>(sampleFavorites)
 
-    function removeFavotites(id:number){
+    function removeFavorites(id:number){
         setFavorites(favorites.filter((game) =>game.id !== id))
     }
     
@@ -21,7 +21,7 @@ export default function FavoritesPage(){
     }
        return(
            <section className="favorites-page">
-            <h1 className="favorites-page_title">favoritos ({favorites.legnt})</h1>
+            <h1 className="favorites-page_title">favoritos ({favorites.length})</h1>
             <div className="product-grid">
                 {favorites.map((game) =>(
                     <div className="favorites-page_item" key={game.id}>
